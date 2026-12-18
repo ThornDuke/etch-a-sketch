@@ -10,7 +10,11 @@ function getRandomColor() {
 }
 
 function handleSquareHover(event) {
+  oldOpacity = parseFloat(event.target.style.opacity);
+  let newOpacity = oldOpacity === 1 ? 0.1 : oldOpacity + 0.1;
   event.target.style.backgroundColor = getRandomColor();
+  event.target.style.opacity = newOpacity;
+  console.log({ newOpacity });
 }
 
 function drawGrid(gridWidth) {
@@ -26,6 +30,7 @@ function drawGrid(gridWidth) {
     gridSquare.style.flex = `0 0 calc(60vw / ${gridWidth} - 2px)`;
     gridSquare.style.aspectRatio = '1 / 1';
     gridSquare.style.border = '1px solid lightblue';
+    gridSquare.style.opacity = 0.1;
     gridContainer.appendChild(gridSquare);
 
     gridSquare.addEventListener('mouseover', (e) => handleSquareHover(e));
